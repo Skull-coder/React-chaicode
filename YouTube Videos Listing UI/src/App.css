@@ -1,0 +1,82 @@
+/* App.css */
+
+/* Reset some basic margins and set a clean background */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f9f9f9;
+  color: #0f0f0f;
+}
+
+/* The main container uses CSS Grid for a responsive layout */
+#container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  padding: 24px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* Styling for each individual video card */
+.box {
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Make the thumbnail span the full width of the card and maintain a 16:9 ratio */
+.box img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Video Title */
+.box h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 12px 16px 4px 16px;
+  line-height: 1.4;
+  /* Truncate text to 2 lines with an ellipsis */
+  display: -webkit-box;
+  /* -webkit-line-clamp: 2; */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color:#0f0f0f
+}
+
+/* Channel Title and Description text */
+.box p {
+  margin: 4px 16px;
+  font-size: 0.9rem;
+  color: #606060;
+  line-height: 1.4;
+}
+
+/* Specific styling for the Description to truncate it so cards stay uniform */
+.box p:nth-of-type(1) {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex-grow: 1; /* Pushes the channel title to the bottom */
+}
+
+/* Specific styling for the Channel Title */
+.box p:last-child {
+  font-weight: 500;
+  margin-top: 8px;
+  margin-bottom: 16px;
+  color: #0f0f0f;
+}

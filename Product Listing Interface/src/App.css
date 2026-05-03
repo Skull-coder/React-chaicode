@@ -1,0 +1,88 @@
+/* App.css */
+
+/* Reset margins and set a modern e-commerce background */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f3f4f6; /* Soft light gray */
+  color: #1f2937;
+}
+
+/* Responsive grid for the storefront */
+#container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  padding: 32px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Product Card Styling */
+.box {
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 20px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Constrain the image to make all cards look uniform */
+.box img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover; /* Ensures images fill the space without stretching */
+  background-color: #f9fafb; /* Fallback color while loading */
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Product Title */
+.box h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 16px 16px 8px 16px;
+  line-height: 1.3;
+  /* Truncate long titles to 1 line */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Product Description */
+.box p:nth-of-type(1) {
+  margin: 0 16px 16px 16px;
+  font-size: 0.9rem;
+  color: #6b7280;
+  line-height: 1.5;
+  /* Truncate description to exactly 3 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex-grow: 1; /* Pushes the price and category to the bottom of the card */
+}
+
+/* Product Price */
+.box p:nth-of-type(2) {
+  margin: 0 16px 8px 16px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #059669; /* A nice "buy" green */
+}
+
+/* Product Category */
+.box p:nth-of-type(3) {
+  margin: 0 16px 16px 16px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9ca3af;
+  font-weight: 600;
+}
